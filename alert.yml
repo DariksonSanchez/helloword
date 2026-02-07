@@ -1,0 +1,21 @@
+name: Enviar Alerta a ntfy
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout del código
+        uses: actions/checkout@v4
+
+      - name: Enviar notificación a ntfy.sh
+        run: |
+          curl -d "¡Código desplegado con éxito en el repo ITLA!" \
+               -H "Title: GitHub Action Alert" \
+               -H "Priority: high" \
+               -H "Tags: rocket, computer" \
+               ntfy.sh/devops-itla
